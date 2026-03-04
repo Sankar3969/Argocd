@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/Sankar3969/eks-argocd.git
+    repoURL: https://github.com/Sankar3969/Argocd.git
     targetRevision: main
     path: mysql-argo
     helm:

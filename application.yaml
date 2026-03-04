@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/Sankar3969/eks-argocd.git
+    repoURL: https://github.com/Sankar3969/Argocd.git
     targetRevision: main
     path: apps        # 👈 points to folder containing child apps
   destination:
