@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mysql
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Sankar3969/eks-argocd.git
+    targetRevision: main
+    path: mysql-argo
+    helm:
+      releaseName: mysql
+      valueFiles:
+        - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: backend     # 👈 better not deploy mysql in argocd ns
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
